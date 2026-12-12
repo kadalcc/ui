@@ -3,7 +3,7 @@
  * monorepo keeps the canonical list in its `@stack/network` package; this is that list, for a
  * repository that lives outside it. Keep the two in step.
  */
-export type SiteId = "store" | "deck" | "sanket" | "ooru" | "studio" | "home" | "keeper";
+export type SiteId = "learn" | "store" | "deck" | "sanket" | "ooru" | "studio" | "home" | "keeper";
 export type SiteKind = "home" | "studio" | "product" | "research" | "person";
 
 export interface KadalSite {
@@ -18,9 +18,20 @@ export interface KadalSite {
   tagline?: string;
   /** Paid: the ones to point people at from a free, open-source site. */
   paid?: boolean;
+  /** Shown first, ahead of the paid products: the one Kadal is putting in front of people now. */
+  featured?: boolean;
 }
 
 export const SITES: readonly KadalSite[] = [
+  {
+    id: "learn",
+    name: "Kadal Learn",
+    short: "Learn",
+    url: "https://learn.kadal.cc",
+    line: "Interactive watercolor field notes for engineers.",
+    kind: "product",
+    featured: true,
+  },
   {
     id: "deck",
     name: "Kadal Deck",
@@ -83,10 +94,11 @@ export const SITES: readonly KadalSite[] = [
   },
 ] as const;
 
-/** The two that take money read `?ref=`, so they learn which site sent a visitor who stays. */
-const COUNTS_REF: ReadonlySet<SiteId> = new Set(["deck", "store"]);
+/** These read `?ref=`, so they learn which site sent a visitor who stays. */
+const COUNTS_REF: ReadonlySet<SiteId> = new Set(["learn", "deck", "store"]);
 
 export const linkTo = (site: KadalSite, from = "ui"): string =>
   COUNTS_REF.has(site.id) ? `${site.url}/?ref=${encodeURIComponent(from)}` : site.url;
 
 export const PAID_PRODUCTS = SITES.filter((s) => s.paid);
+export const FEATURED = SITES.filter((s) => s.featured);

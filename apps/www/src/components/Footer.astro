@@ -3,7 +3,7 @@ import Icon from "./Icon.astro";
 import Mark from "./Mark.astro";
 import FeedbackLinks from "./FeedbackLinks.astro";
 import { SITE, SOCIALS } from "../data/site";
-import { PAID_PRODUCTS, linkTo } from "../data/network";
+import { FEATURED, PAID_PRODUCTS, linkTo } from "../data/network";
 
 const year = new Date().getFullYear();
 const COLUMNS: { title: string; links: { href: string; label: string; external?: boolean }[] }[] = [
@@ -43,7 +43,7 @@ const COLUMNS: { title: string; links: { href: string; label: string; external?:
   {
     title: "Kadal",
     links: [
-      ...PAID_PRODUCTS.map((p) => ({ href: linkTo(p), label: p.name, external: true })),
+      ...[...FEATURED, ...PAID_PRODUCTS].map((p) => ({ href: linkTo(p), label: p.name, external: true })),
       { href: SITE.studio, label: "Work with us", external: true },
       { href: SITE.home, label: "kadal.cc", external: true },
       { href: "/privacy/", label: "Privacy" },
